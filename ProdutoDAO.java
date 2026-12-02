@@ -80,4 +80,76 @@ public class ProdutoDAO {
             return ps.executeUpdate();
         }
     }
+
+    // Desafio 1 — busca um produto pelo código
+    public Produto buscarPorCodigo(String codigo) throws SQLException {
+        String sql = "SELECT id, codigo, descricao, preco, estoque "
+                   + "FROM produto WHERE codigo = ?";
+
+        try (Connection con = Conexao.getConexao();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+
+            ps.setString(1, codigo);
+
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    return new Produto(
+                        rs.getInt("id"),
+                        rs.getString("codigo"),
+                        rs.getString("descricao"),
+                        rs.getDouble("preco"),
+                        rs.getInt("estoque")
+                    );
+                }
+            }
+        }
+
+        return null;
+    }
+
+    // Desafio 2 — lista produtos com estoque abaixo do limite
+    public List<Produto> listarEstoqueBaixo(int limite) throws SQLException {
+        List<Produto> lista = new ArrayList<>();
+
+        String sql = "SELECT id, codigo, descricao, preco, estoque "
+                   + "FROM produto WHERE estoque < ? "
+                   + "ORDER BY estoque ASC, codigo ASC";
+
+        try (Connection con = Conexao.getConexao();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+
+            ps.setInt(1, limite);
+
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    Produto p = new Produto(
+                        rs.getInt("id"),
+                        rs.getString("codigo"),
+                        rs.getString("descricao"),
+                        rs.getDouble("preco"),
+                        rs.getInt("estoque")
+                    );
+                    lista.add(p);
+                }
+            }
+        }
+
+        return lista;
+    }
+
+    // Desafio 3 — calcula o valor total do estoque
+    public double valorTotalEstoque() throws SQLException {
+        String sql = "SELECT SUM(preco * estoque) AS valor_total FROM produto";
+
+        try (Connection con = Conexao.getConexao();
+             PreparedStatement ps = con.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
+
+            if (rs.next()) {
+                return rs.getDouble("valor_total");
+            }
+        }
+
+        return 0.0;
+    }
 }

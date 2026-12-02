@@ -13,7 +13,7 @@ public class MenuProdutos {
         do {
             System.out.println();
             System.out.println("=== PRODUTOS — EMPRESA A ===");
-            System.out.println("1-Cadastrar 2-Listar 3-Alterar 4-Excluir 0-Sair");
+            System.out.println("1-Cadastrar 2-Listar 3-Alterar 4-Excluir 5-Estoque Baixo 6-Valor Estoque 0-Sair");
             opcao = lerInteiro("Opção: ");
 
             try {
@@ -29,6 +29,12 @@ public class MenuProdutos {
                         break;
                     case 4:
                         excluir();
+                        break;
+                    case 5:
+                        estoqueBaixo();
+                        break;
+                    case 6:
+                        valorEstoque();
                         break;
                     case 0:
                         System.out.println("Fim do programa.");
@@ -96,6 +102,27 @@ public class MenuProdutos {
                 System.out.println("Nenhum produto com o ID " + id + ".");
             }
         }
+    }
+
+    static void estoqueBaixo() throws SQLException {
+        int limite = lerInteiro("Limite de estoque: ");
+        List<Produto> produtos = dao.listarEstoqueBaixo(limite);
+
+        System.out.printf("%-4s %-9s %-28s %10s %8s%n",
+                "ID", "Código", "Descrição", "Preço", "Estoque");
+
+        for (Produto p : produtos) {
+            System.out.printf("%-4d %-9s %-28s %10.2f %8d%n",
+                    p.getId(), p.getCodigo(), p.getDescricao(),
+                    p.getPreco(), p.getEstoque());
+        }
+
+        System.out.println(produtos.size() + " produto(s) com estoque baixo.");
+    }
+
+    static void valorEstoque() throws SQLException {
+        double valorTotal = dao.valorTotalEstoque();
+        System.out.printf("Valor total do estoque: R$ %.2f%n", valorTotal);
     }
 
     // Métodos para ler os dados digitados
