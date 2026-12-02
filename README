@@ -14,6 +14,7 @@ preço e estoque), pelo Terminal (`MenuProdutos`) ou por uma janela (`TelaProdut
 2. Copie o arquivo `db.properties.exemplo`, renomeie a cópia para
 `db.properties` e coloque a senha do seu MySQL.
 3. Abra a pasta do projeto no VS Code.
-4. Execute `TesteConexao.java` para conferir a conexao e depois `TelaProduto.java` ou 
+4. Execute `TesteConexao.java` para conferir a conexao e depois `TelaProduto.java` ou `MenuProdutos.java`.
 
-https://github.com/ellenrodrigues150-bit/src
+## Autor
+##Autor Ellen Rodrigues - (https://github.com/ellenrodrigues150-bit/src)
