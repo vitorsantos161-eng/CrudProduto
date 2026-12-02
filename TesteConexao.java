@@ -7,7 +7,7 @@ public class TesteConexao {
     public static void main(String[] args) {
         String url = "jdbc:mysql://localhost:3306/empresa_a";
         String usuario = "root";
-        String senha = "senai"; // troque pela sua senha do MySQL
+        String senha = "root"; // senha configurada no MySQL
 
         try (Connection conexao =
                 DriverManager.getConnection(url, usuario, senha)) {
