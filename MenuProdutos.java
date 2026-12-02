@@ -12,7 +12,7 @@ public class MenuProdutos {
 
         do {
             System.out.println();
-            System.out.println("=== PRODUTOS — EMPRESA A ===");
+            System.out.println("=== PRODUTOS - EMPRESA A ===");
             System.out.println("1-Cadastrar 2-Listar 3-Alterar 4-Excluir 5-Estoque Baixo 6-Valor Estoque 0-Sair");
             opcao = lerInteiro("Opção: ");
 
